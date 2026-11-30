@@ -1,41 +1,51 @@
-# TAMO project page
+# TAMO: Thinking Apart, Moving as One
 
-Static site for "Thinking Apart, Moving as One: Fully Decentralized, Communication-Free Collaborative Humanoid
-Transport". Plain HTML, CSS and JavaScript: no build step and no external requests (fonts are bundled).
+Project page for the paper **"Thinking Apart, Moving as One: Fully Decentralized, Communication-Free Collaborative
+Humanoid Transport"**.
 
-## Preview
+**Website: https://co-trans.github.io/tamo-website/**
 
-Open `index.html` in a browser, or serve the folder:
+![Each robot estimates the payload from its own sensing, plans the payload's motion, and converts the plan into its own pelvis and palm targets. The same policy carries buckets and desks, carries a table with three robots, and pours balls into a bin.](assets/img/teaser.webp)
 
+## Overview
+
+Humanoids that carry one payload together must agree on how it moves. Existing methods reach this agreement with a
+designated leader, inter-robot communication, or shared state information.
+
+TAMO needs none of them. Each humanoid acts only on its own egocentric observations and a language instruction, and
+runs three learned modules:
+
+1. a **belief estimator** that infers the payload state from the robot's own camera, proprioception and hand wrenches;
+2. a **payload-centric planner** that predicts the payload's motion in the estimated payload frame;
+3. a **plan-conditioned controller** with payload-relative formation feedback.
+
+During training, every robot learns to predict the payload motion of one centralized expert from its own
+observations. At execution the robots therefore produce consistent plans without communicating.
+
+## Results
+
+In simulation, teams of two or three Unitree G1 humanoids complete 142 of 180 unseen trials (79%) across four tasks:
+carrying boxes and buckets, carrying desks, carrying tables with three robots, and pouring balls from a crate into a
+bin. The website shows one video per task, the ablations, and the agreement between the robots' plans.
+
+## Paper and code
+
+The paper is under review. Links will be added here when they are available.
+
+## Citation
+
+```bibtex
+@misc{tamo2026,
+  title  = {Thinking Apart, Moving as One: Fully Decentralized,
+            Communication-Free Collaborative Humanoid Transport},
+  author = {Anonymous},
+  year   = {2026},
+  note   = {Under review}
+}
 ```
-python3 -m http.server 8000      # then open http://localhost:8000
-```
 
-`index.html?static` shows the page with all animations off (used for screenshots).
+## About this repository
 
-## Publish with GitHub Pages
-
-Push this folder to the repository, then: Settings -> Pages -> Deploy from a branch -> `main`, folder `/ (root)`.
-All paths are relative, so the page works under `https://<org>.github.io/<repo>/`. `.nojekyll` makes Pages serve the
-files as they are.
-
-## What is where
-
-```
-index.html             all text and structure
-assets/css/style.css   the design (colours and fonts are variables at the top)
-assets/js/main.js      video tabs, the ablation chart (its numbers are at the top), scroll effects, lightbox
-assets/img/            paper figures (teaser, method, plan agreement) and the favicon
-assets/fonts/          Space Grotesk, Inter, JetBrains Mono (SIL Open Font License)
-media/                 hero montage and the six task videos (1920 x 810, H.264), posters and thumbnails
-```
-
-## Before it goes public
-
-- **Authors and links.** The page says "Anonymous authors, Under review", the Paper and Code buttons are disabled,
-  and the BibTeX entry has `author = {Anonymous}`. Replace these in `index.html` (search for `Anonymous`, `soon`).
-- **Numbers.** The text, the chart (`COUNT` in `assets/js/main.js`) and the tables use the paper's results on the
-  180 test trials (142 succeed). Update them together if the paper's numbers change.
-- **Videos.** Re-encode a new video with
-  `ffmpeg -i IN.mp4 -vf scale=1920:-2 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart -an media/NAME.mp4`
-  and keep `NAME_poster.jpg` and `NAME_thumb.jpg` next to it.
+The site is plain HTML, CSS and JavaScript with no build step. To view it locally, run `python3 -m http.server` in
+this folder and open http://localhost:8000. The typefaces (Space Grotesk, Inter, JetBrains Mono) are bundled under the
+SIL Open Font License.
