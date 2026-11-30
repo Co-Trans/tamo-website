@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAMO: Thinking Apart, Moving as One</title>
+  <meta name="description" content="TAMO: fully decentralized, communication-free collaborative transport by humanoids. Each robot plans from its own egocentric sensing, and the plans agree without a leader, messages or shared state.">
+  <meta property="og:title" content="TAMO: Thinking Apart, Moving as One">
+  <meta property="og:description" content="Fully decentralized, communication-free collaborative transport by humanoids.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="media/hero_poster.jpg">
+  <meta name="theme-color" content="#0a0c11">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to content</a>
+
+  <!-- ───────────── Navigation ───────────── -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="TAMO, back to top">
+      <svg viewBox="0 0 44 24" width="34" height="19" aria-hidden="true">
+        <path d="M2 5 C14 5 15 12 25 12" fill="none" stroke="var(--o)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M2 19 C14 19 15 12 25 12" fill="none" stroke="var(--v)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M25 12 H42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>TAMO</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#videos">Videos</a>
+      <a href="#results">Results</a>
+      <a href="#cite">BibTeX</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero" id="top">
+      <video class="hero__video" id="heroVideo" muted loop playsinline preload="metadata" poster="media/hero_poster.jpg" aria-hidden="true">
+        <source src="media/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <div class="hero__inner wrap">
+        <p class="eyebrow hero__eyebrow"><span class="dot dot--o"></span><span class="dot dot--v"></span>TAMO &nbsp;·&nbsp; Collaborative humanoid transport</p>
+        <h1 class="hero__title">
+          <span class="line">Thinking <span class="apart" data-text="Apart">Apart</span>,</span>
+          <span class="line">Moving as <span class="one">One</span></span>
+        </h1>
+        <p class="hero__sub">Fully decentralized, communication-free collaborative transport by humanoids.</p>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#videos">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            Watch the videos
+          </a>
+          <span class="btn btn--ghost is-disabled" aria-disabled="true" title="Available after review">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            Paper <em>soon</em>
+          </span>
+          <span class="btn btn--ghost is-disabled" aria-disabled="true" title="Available after review">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Code <em>soon</em>
+          </span>
+          <a class="btn btn--ghost" href="#cite">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 7h5v5H8c0 2 1 3 3 3v2c-3 0-5-2-5-5zM14 7h5v5h-3c0 2 1 3 3 3v2c-3 0-5-2-5-5z" fill="currentColor"/></svg>
+            BibTeX
+          </a>
+        </div>
+        <p class="hero__meta">Anonymous authors &nbsp;·&nbsp; Under review</p>
+      </div>
+
+      <!-- two plans, drawn apart, that merge into one -->
+      <svg class="hero__merge" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+        <path class="merge merge--o" d="M0 14 C 240 14 340 28 520 38 S 760 45 860 45" pathLength="1"/>
+        <path class="merge merge--v" d="M0 76 C 240 76 340 62 520 52 S 760 45 860 45" pathLength="1"/>
+        <path class="merge merge--one" d="M860 45 H1200" pathLength="1"/>
+      </svg>
+    </section>
+
+    <!-- ───────────── At a glance ───────────── -->
+    <section class="glance" aria-label="At a glance">
+      <div class="wrap glance__grid">
+        <div class="stat" data-reveal>
+          <p class="stat__num"><span data-count="79">79</span><span class="stat__unit">%</span></p>
+          <p class="stat__label">success on 180 unseen trials<br><span>142 of 180, in simulation</span></p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__num"><span data-count="0">0</span></p>
+          <p class="stat__label">messages between robots<br><span>no leader, no shared state</span></p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__num">2<span class="stat__dash">–</span>3</p>
+          <p class="stat__label">Unitree G1 humanoids per team<br><span>one set of weights for all of them</span></p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__num"><span data-count="4">4</span></p>
+          <p class="stat__label">collaborative tasks<br><span>boxes and buckets, desks, three-robot tables, pouring</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Overview ───────────── -->
+    <section class="sec" id="overview">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Overview</p>
+        <h2 class="h2" data-reveal>Carrying together,<br>without talking to each other.</h2>
+
+        <div class="overview">
+          <div class="overview__text" data-reveal>
+            <p class="abstract__tag">Abstract</p>
+            <p>Collaborative transport requires humanoid robots to coordinate their movements to guide a shared payload. Existing methods typically rely on a designated leader, inter-robot communication, or shared state information.</p>
+            <p>We present <strong>TAMO</strong> (Thinking Apart, Moving as One), a fully decentralized, communication-free framework in which each humanoid acts only on its own egocentric observations and a language instruction. Each robot independently runs three learned modules: a belief estimator that infers the payload state, a payload-centric planner that generates future motion trajectories in the estimated payload frame, and a plan-conditioned controller with payload-relative formation feedback.</p>
+            <p>During training, each robot learns from a centralized expert with privileged information, using individual robot samples without access to partner observations or actions. By learning to predict the expert's payload motion from local observations, robots can generate consistent plans at execution without explicit communication.</p>
+            <p>In simulation, teams of two or three Unitree G1 humanoids complete 142 of 180 unseen trials (79%) across four tasks: carrying boxes and buckets, carrying desks, carrying tables with three robots, and pouring balls from a crate into a bin.</p>
+          </div>
+
+          <figure class="fig overview__fig" data-reveal>
+            <button class="zoom" type="button" data-zoom="assets/img/teaser.webp" aria-label="Enlarge the overview figure">
+              <img src="assets/img/teaser.webp" width="2266" height="900" loading="lazy" alt="Left: two humanoids carry a box. Each robot estimates the payload from its own camera and hand forces, plans the payload's next 16 steps, and a controller with formation feedback turns the plan into pelvis and palm targets. Right: the same policy carries a bucket and a desk, carries a round table with three robots, and pours balls into a bin.">
+            </button>
+            <figcaption><strong>One loop on every robot.</strong> Each robot estimates the payload from its own sensing, plans the payload's motion, and converts that plan into its own pelvis and palm targets. The same trained policy handles buckets, desks, three-robot tables and pouring.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Method ───────────── -->
+    <section class="sec" id="method">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Method</p>
+        <h2 class="h2" data-reveal>Three modules. Every robot runs the same ones.</h2>
+        <p class="lede" data-reveal>The modules share their weights across robots and take no input about the partners, so the same policy runs in teams of two or three.</p>
+
+        <figure class="fig" data-reveal>
+          <button class="zoom" type="button" data-zoom="assets/img/method.webp" aria-label="Enlarge the system overview figure">
+            <img src="assets/img/method.webp" width="2331" height="953" loading="lazy" alt="System overview. Egocentric RGB, depth, joints, hand wrench and odometry feed a belief estimator (V-JEPA 2.1 and a transformer). A payload-centric planner (DINOv2, depth CNN, language encoder, flow matching decoder) produces the payload plan. A controller (transformer with action queries and formation feedback) outputs targets tracked by ScaleBFM. No communication between robots.">
+          </button>
+          <figcaption><strong>System overview.</strong> Each robot runs the belief estimator, the payload-centric planner and the plan-conditioned controller on its own observations. A whole-body controller (ScaleBFM) tracks the resulting pelvis and palm targets.</figcaption>
+        </figure>
+
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step__n">1</span>
+            <h3>Belief estimator</h3>
+            <p>Infers the payload's pose and velocity from the robot's own camera, proprioception, hand wrenches and past actions. Nobody tells the robot where the payload is.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n">2</span>
+            <h3>Payload-centric planner</h3>
+            <p>Predicts how the payload should move next, in the payload's own frame, with flow matching. The plan describes the payload, not the robot, so it means the same thing for every robot.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n">3</span>
+            <h3>Plan-conditioned controller</h3>
+            <p>Turns the payload plan into the robot's pelvis and palm targets. Formation feedback moves the robot back to its place relative to the payload when it drifts.</p>
+          </li>
+        </ol>
+
+        <div class="why" data-reveal>
+          <h3>Why do independent plans agree?</h3>
+          <p>During training, a centralized expert with the full state generates one payload trajectory for the whole team. Every robot's planner learns to predict that same trajectory, expressed in the payload's frame, from its own observations. At execution the expert is gone, and each robot arrives at a consistent plan by itself.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Videos ───────────── -->
+    <section class="sec theater" id="videos">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--dark" data-reveal>Videos</p>
+        <h2 class="h2 h2--light" data-reveal>Watch them think apart.</h2>
+        <p class="lede lede--light" data-reveal>Each video is one closed-loop test run of the full system in simulation. The robots never communicate. The panel on the right shows what each robot believes and plans.</p>
+
+        <div class="player" data-reveal>
+          <div class="player__tabs" role="tablist" aria-label="Tasks">
+            <button role="tab" class="tab is-active" aria-selected="true" data-video="box" data-title="Box" data-team="Two robots" data-caption="Two robots carry a box across an industrial hall and place it on the target support.">Box</button>
+            <button role="tab" class="tab" aria-selected="false" tabindex="-1" data-video="bucket" data-title="Bucket" data-team="Two robots" data-caption="Two robots carry a bucket through a warehouse and set it down on the target support.">Bucket</button>
+            <button role="tab" class="tab" aria-selected="false" tabindex="-1" data-video="desk" data-title="Desk" data-team="Two robots" data-caption="Two robots carry a desk and put it down on the floor mark.">Desk</button>
+            <button role="tab" class="tab" aria-selected="false" tabindex="-1" data-video="round_table" data-title="Round table" data-team="Three robots" data-caption="Three robots carry a round table across a living room and put it down on the floor mark.">Round table</button>
+            <button role="tab" class="tab" aria-selected="false" tabindex="-1" data-video="long_table" data-title="Long table" data-team="Three robots" data-caption="Three robots carry a long table and put it down on the floor mark.">Long table</button>
+            <button role="tab" class="tab" aria-selected="false" tabindex="-1" data-video="ball_pour" data-title="Pouring" data-team="Two robots" data-caption="Two robots carry a crate of balls to a bin and pour the balls into it.">Pouring</button>
+          </div>
+
+          <div class="player__stage">
+            <video id="taskVideo" controls muted loop playsinline preload="none" poster="media/box_poster.jpg">
+              <source src="media/box.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="player__info">
+            <div>
+              <p class="player__team" id="taskTeam">Two robots</p>
+              <h3 class="player__title" id="taskTitle">Box</h3>
+              <p class="player__caption" id="taskCaption">Two robots carry a box across an industrial hall and place it on the target support.</p>
+            </div>
+            <ul class="legend" aria-label="How to read the panel on the right of each video">
+              <li><span class="key key--true"></span>Grey shape: where the payload really is.</li>
+              <li><span class="key key--est"></span>Colored outlines: each robot's own estimate of the payload.</li>
+              <li><span class="key key--plan"></span>Colored lines: each robot's own plan for the payload.</li>
+              <li><span class="key key--goal"></span>Green: the goal. The two charts track the estimation error and the distance between the robots' plans.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Results ───────────── -->
+    <section class="sec" id="results">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Results</p>
+        <h2 class="h2" data-reveal>Every module earns its place.</h2>
+
+        <div class="chartcard" data-reveal>
+          <div class="chartcard__head">
+            <h3>Success rate by task</h3>
+            <ul class="chartlegend" id="chartLegend" aria-hidden="true"></ul>
+          </div>
+          <div class="chart" id="ablationChart" role="img" aria-label="Grouped bar chart of success rates by task for TAMO and three ablations, with the centralized expert as a reference line. The numbers are in the table that follows."></div>
+          <p class="chartcard__note">Success rate (%) on the 180 test trials. The dashed line marks the centralized expert. The ablations without the belief estimator and without formation feedback use an earlier version of our planner.</p>
+          <details class="datatable">
+            <summary>Show the numbers as a table</summary>
+            <div class="tablewrap"><table id="ablationTable"></table></div>
+          </details>
+        </div>
+
+        <div class="duo">
+          <figure class="fig" data-reveal>
+            <button class="zoom" type="button" data-zoom="assets/img/fig_plans.svg" aria-label="Enlarge the plan agreement figure">
+              <img src="assets/img/fig_plans.svg" width="497" height="374" loading="lazy" alt="(a) One test carry from above: the two robots' plans overlap along the whole route. (b) Planned height change over time: both robots plan the put-down in the same call. (c) Histogram of the distance between two robots' plans over all 180 test episodes: median 1.6 cm, 90% under 4.5 cm.">
+            </button>
+            <figcaption><strong>The plans agree.</strong> (a) One test carry from above with both robots' plans. (b) Both robots plan the put-down in the same planning call. (c) Distance between two robots' plans over all planning calls of the 180 test trials.</figcaption>
+          </figure>
+
+          <div class="duo__text" data-reveal>
+            <h3>Agreement without a channel</h3>
+            <p>At every planning call we compare where two robots' plans put the payload at the next call. Over all 180 test trials the plans differ by a median of <strong>1.6&nbsp;cm</strong>, and by less than <strong>4.5&nbsp;cm</strong> in 90% of the calls.</p>
+            <h3>What each module contributes</h3>
+            <ul class="ticks">
+              <li><strong>Belief estimator.</strong> Without it, each robot assumes the payload is rigidly attached to its hands. Success drops from 79% to 58%.</li>
+              <li><strong>Formation feedback.</strong> With the feedback set to zero, success drops to 56%.</li>
+              <li><strong>Payload-centric planner.</strong> A controller that maps the goal directly to actions reaches 34%.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="compare" data-reveal>
+          <div class="compare__text">
+            <h3>Next to reported results on similar tasks</h3>
+            <p>CoHuB is a benchmark for multi-humanoid collaboration. Four of its tasks are similar to ours. The table lists the success rates that CoHuB reports for the best method of each family it evaluates.</p>
+            <p class="caveat"><strong>This comparison is not controlled.</strong> CoHuB uses Isaac Lab, different payloads, routes and success criteria, 50 teleoperated demonstrations per task, and episodes that start before grasping. We plan to train these baselines on our tasks and data.</p>
+          </div>
+          <div class="tablewrap">
+            <table class="cmp">
+              <thead>
+                <tr><th scope="col">CoHuB task</th><th scope="col">CoCarry</th><th scope="col">TableAlign</th><th scope="col">BigTable</th><th scope="col">CoPouring</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ACT</th><td>61</td><td>39</td><td>80</td><td>9</td></tr>
+                <tr><th scope="row">GauDP</th><td>9</td><td>16</td><td>54</td><td>0</td></tr>
+                <tr><th scope="row">Fast-WAM</th><td>31</td><td>17</td><td>69</td><td>11</td></tr>
+                <tr class="cmp__sub"><th scope="row">Our task</th><td>Boxes, buckets</td><td>Desks</td><td>Three robots</td><td>Pouring</td></tr>
+                <tr class="cmp__ours"><th scope="row">TAMO</th><td>66</td><td>98</td><td>98</td><td>50</td></tr>
+              </tbody>
+            </table>
+            <p class="tablenote">Success rates (%). Baseline numbers are those reported by CoHuB on its own tasks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Limitations ───────────── -->
+    <section class="sec" id="limits">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Limitations</p>
+        <h2 class="h2" data-reveal>What is still ahead.</h2>
+        <div class="limits">
+          <div class="limit" data-reveal><h3>Simulation only</h3><p>All results are in MuJoCo. Hardware experiments on Unitree G1 humanoids are planned.</p></div>
+          <div class="limit" data-reveal><h3>Holding start</h3><p>Every trial starts with the robots already holding the payload. Picking it up is not evaluated.</p></div>
+          <div class="limit" data-reveal><h3>Simple environments</h3><p>When several routes lead to the goal, the robots must agree on one. We expect such cases to need occasional, high-level communication rather than a continuous exchange of states.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── BibTeX ───────────── -->
+    <section class="sec" id="cite">
+      <div class="wrap wrap--narrow">
+        <p class="eyebrow" data-reveal>BibTeX</p>
+        <h2 class="h2" data-reveal>Cite this work.</h2>
+        <div class="bib" data-reveal>
+          <button class="bib__copy" id="copyBib" type="button">Copy</button>
+<pre id="bibtex">@misc{tamo2026,
+  title  = {Thinking Apart, Moving as One: Fully Decentralized,
+            Communication-Free Collaborative Humanoid Transport},
+  author = {Anonymous},
+  year   = {2026},
+  note   = {Under review}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a class="nav__brand" href="#top">
+        <svg viewBox="0 0 44 24" width="34" height="19" aria-hidden="true">
+          <path d="M2 5 C14 5 15 12 25 12" fill="none" stroke="var(--o)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M2 19 C14 19 15 12 25 12" fill="none" stroke="var(--v)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M25 12 H42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>TAMO</span>
+      </a>
+      <p>Thinking Apart, Moving as One. Fully decentralized, communication-free collaborative humanoid transport.</p>
+    </div>
+  </footer>
+
+  <!-- figure lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" type="button" aria-label="Close">×</button>
+    <img alt="">
+  </div>
+  <div class="tip" id="tip" hidden></div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
