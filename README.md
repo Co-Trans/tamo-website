@@ -24,9 +24,10 @@ observations. At execution the robots therefore produce consistent plans without
 
 ## Results
 
-In simulation, teams of two or three Unitree G1 humanoids complete 142 of 180 unseen trials (79%) across four tasks:
-carrying boxes and buckets, carrying desks, carrying tables with three robots, and pouring balls from a crate into a
-bin. The website shows one video per task, the ablations, and the agreement between the robots' plans.
+In simulation, teams of two or three Unitree G1 humanoids pick up, carry and put down payloads in four tasks: boxes
+and buckets, desks, tables with three robots, and pouring balls from a crate into a bin. From pick-up to put-down they
+complete 130 of 170 unseen trials (76%). The website shows one video per task with its success rate, the ablations,
+the agreement between the robots' plans, and a comparison with ACT and Diffusion Policy trained on the same data.
 
 ## Paper and code
 

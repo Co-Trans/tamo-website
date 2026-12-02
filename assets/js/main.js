@@ -10,7 +10,7 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   if (isStatic) $$("img[loading]").forEach(function (im) { im.loading = "eager"; });
 
-  /* ── the ablation chart: success counts on the 180 test trials (the paper's Fig. 3) ── */
+  /* ── the ablation chart: success counts on the 180 holding-start test trials (the paper's Fig. 3) ── */
   var TASKS = [
     { key: "boxes", label: "Boxes and buckets", n: 90 },
     { key: "desks", label: "Desks", n: 40 },
@@ -33,8 +33,10 @@
   };
   var pct = function (k, n) { return 100 * k / n; };
 
-  function buildChart() {
-    var chart = $("#ablationChart");
+  /* a grouped bar chart by task; cfg: chart, table and (optional) legend selectors, tasks, variants, counts, and
+     the label of a reference line drawn from count[task].expert (optional) */
+  function buildChart(cfg) {
+    var chart = $(cfg.chart);
     if (!chart) return;
     var axis = '<div class="chart__axis">', grid = "";
     for (var y = 0; y <= 100; y += 20) {
@@ -43,34 +45,37 @@
     }
     axis += "</div>";
     var plot = '<div class="chart__plot">' + grid, labels = '<div class="chart__labels">', i = 0;
-    TASKS.forEach(function (t) {
+    cfg.tasks.forEach(function (t) {
       plot += '<div class="group' + (t.key === "all" ? " group--all" : "") + '">';
-      VARIANTS.forEach(function (v) {
-        var k = COUNT[t.key][v.key], p = pct(k, t.n);
+      cfg.variants.forEach(function (v) {
+        var k = cfg.count[t.key][v.key], p = pct(k, t.n);
         plot += '<div class="bar bar--' + v.key + '" tabindex="0" style="--val:' + p.toFixed(2) + ";--i:" + (i++) + ";background:" + v.color +
           '" data-tip="<b>' + v.label + "</b>" + t.label + ": " + k + " of " + t.n + " (" + Math.round(p) + '%)"><b>' + Math.round(p) + "</b></div>";
       });
-      var e = COUNT[t.key].expert;
-      plot += '<div class="expert" style="--val:' + pct(e, t.n).toFixed(2) + '"></div></div>';
+      if (cfg.expert) plot += '<div class="expert" style="--val:' + pct(cfg.count[t.key].expert, t.n).toFixed(2) + '"></div>';
+      plot += "</div>";
       labels += "<div>" + t.label + "<span>n = " + t.n + "</span></div>";
     });
     chart.innerHTML = axis + plot + "</div>" + labels + "</div>";
 
-    $("#chartLegend").innerHTML = VARIANTS.map(function (v) {
-      return '<li><span class="sw" style="background:' + v.color + '"></span>' + v.label + "</li>";
-    }).join("") + '<li><span class="sw sw--line"></span>Centralized expert</li>';
+    if (cfg.legend) {
+      $(cfg.legend).innerHTML = cfg.variants.map(function (v) {
+        return '<li><span class="sw" style="background:' + v.color + '"></span>' + v.label + "</li>";
+      }).join("") + (cfg.expert ? '<li><span class="sw sw--line"></span>' + cfg.expert + "</li>" : "");
+    }
 
-    var rows = VARIANTS.concat([{ key: "expert", label: "Centralized expert" }]);
-    $("#ablationTable").innerHTML = "<thead><tr><th>Successes of n</th>" + TASKS.map(function (t) {
+    var rows = cfg.variants.concat(cfg.expert ? [{ key: "expert", label: cfg.expert }] : []);
+    $(cfg.table).innerHTML = "<thead><tr><th>Successes of n</th>" + cfg.tasks.map(function (t) {
       return "<th>" + t.label + " (" + t.n + ")</th>";
     }).join("") + "</tr></thead><tbody>" + rows.map(function (v) {
-      return "<tr><th>" + v.label + "</th>" + TASKS.map(function (t) {
-        var k = COUNT[t.key][v.key];
+      return "<tr><th>" + v.label + "</th>" + cfg.tasks.map(function (t) {
+        var k = cfg.count[t.key][v.key];
         return "<td>" + k + " (" + Math.round(pct(k, t.n)) + "%)</td>";
       }).join("") + "</tr>";
     }).join("") + "</tbody>";
   }
-  buildChart();
+  buildChart({ chart: "#ablationChart", legend: "#chartLegend", table: "#ablationTable", tasks: TASKS, variants: VARIANTS, count: COUNT,
+               expert: "Centralized expert" });
 
   /* tooltip for the bars */
   var tip = $("#tip");
@@ -146,40 +151,15 @@
     }, { threshold: 0.15 }).observe(hero);
   }
 
-  /* ── the task videos ── */
-  var video = $("#taskVideo"), tabs = $$(".tab");
-  function select(tab, play) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.classList.toggle("is-active", on);
-      t.setAttribute("aria-selected", on);
-      t.tabIndex = on ? 0 : -1;
-    });
-    var name = tab.getAttribute("data-video");
-    video.poster = "media/" + name + "_poster.jpg";
-    video.src = "media/" + name + ".mp4";
-    $("#taskTitle").textContent = tab.getAttribute("data-title");
-    $("#taskTeam").textContent = tab.getAttribute("data-team");
-    $("#taskCaption").textContent = tab.getAttribute("data-caption");
-    if (play) video.play().catch(function () {});
-  }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener("click", function () { select(tab, true); });
-    tab.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-      next.focus();
-      select(next, true);
-    });
-  });
-  if (video && !reduce && !isStatic && "IntersectionObserver" in window) {
-    var started = false;  // the first video starts by itself once, when the player scrolls into view
-    new IntersectionObserver(function (es) {
+  /* ── the task videos: each plays while it is on screen ── */
+  var videos = $$(".vcard video");
+  if (videos.length && !reduce && !isStatic && "IntersectionObserver" in window) {
+    var watch = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting && !started) { started = true; video.play().catch(function () {}); }
-        else if (!e.isIntersecting && !video.paused) { video.pause(); }
+        if (e.isIntersecting) { e.target.play().catch(function () {}); } else if (!e.target.paused) { e.target.pause(); }
       });
-    }, { threshold: 0.5 }).observe(video);
+    }, { threshold: 0.6 });
+    videos.forEach(function (v) { watch.observe(v); });
   }
 
   /* ── figures: click to enlarge ── */

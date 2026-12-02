@@ -86,8 +86,8 @@
     <section class="glance" aria-label="At a glance">
       <div class="wrap glance__grid">
         <div class="stat" data-reveal>
-          <p class="stat__num"><span data-count="79">79</span><span class="stat__unit">%</span></p>
-          <p class="stat__label">success on 180 unseen trials<br><span>142 of 180, in simulation</span></p>
+          <p class="stat__num"><span data-count="76">76</span><span class="stat__unit">%</span></p>
+          <p class="stat__label">success from pick-up to put-down<br><span>130 of 170 unseen trials, in simulation</span></p>
         </div>
         <div class="stat" data-reveal>
           <p class="stat__num"><span data-count="0">0</span></p>
@@ -116,7 +116,7 @@
             <p>Collaborative transport requires humanoid robots to coordinate their movements to guide a shared payload. Existing methods typically rely on a designated leader, inter-robot communication, or shared state information.</p>
             <p>We present <strong>TAMO</strong> (Thinking Apart, Moving as One), a fully decentralized, communication-free framework in which each humanoid acts only on its own egocentric observations and a language instruction. Each robot independently runs three learned modules: a belief estimator that infers the payload state, a payload-centric planner that generates future motion trajectories in the estimated payload frame, and a plan-conditioned controller with payload-relative formation feedback.</p>
             <p>During training, each robot learns from a centralized expert with privileged information, using individual robot samples without access to partner observations or actions. By learning to predict the expert's payload motion from local observations, robots can generate consistent plans at execution without explicit communication.</p>
-            <p>In simulation, teams of two or three Unitree G1 humanoids complete 142 of 180 unseen trials (79%) across four tasks: carrying boxes and buckets, carrying desks, carrying tables with three robots, and pouring balls from a crate into a bin.</p>
+            <p>In simulation, teams of two or three Unitree G1 humanoids pick up, carry and put down payloads in four tasks: boxes and buckets, desks, tables with three robots, and pouring balls from a crate into a bin. They complete 130 of 170 unseen trials (76%) from pick-up to put-down.</p>
           </div>
 
           <figure class="fig overview__fig" data-reveal>
@@ -134,7 +134,6 @@
       <div class="wrap">
         <p class="eyebrow" data-reveal>Method</p>
         <h2 class="h2" data-reveal>Three modules. Every robot runs the same ones.</h2>
-        <p class="lede" data-reveal>The modules share their weights across robots and take no input about the partners, so the same policy runs in teams of two or three.</p>
 
         <figure class="fig" data-reveal>
           <button class="zoom" type="button" data-zoom="assets/img/method.webp" aria-label="Enlarge the system overview figure">
@@ -172,39 +171,48 @@
     <section class="sec theater" id="videos">
       <div class="wrap">
         <p class="eyebrow eyebrow--dark" data-reveal>Videos</p>
-        <h2 class="h2 h2--light" data-reveal>Watch them think apart.</h2>
-        <p class="lede lede--light" data-reveal>Each video is one closed-loop test run of the full system in simulation. The robots never communicate. The panel on the right shows what each robot believes and plans.</p>
+        <h2 class="h2 h2--light" data-reveal>Closed-loop test runs.</h2>
+        <p class="lede lede--light" data-reveal>From pick-up to put-down, with no communication. Success rates over 170 test trials.</p>
 
-        <div class="player" data-reveal>
-          <div class="player__tabs" role="tablist" aria-label="Tasks">
-            <button role="tab" class="tab is-active" aria-selected="true" data-video="box" data-title="Box" data-team="Two robots" data-caption="Two robots carry a box across an industrial hall and place it on the target support.">Box</button>
-            <button role="tab" class="tab" aria-selected="false" tabindex="-1" data-video="bucket" data-title="Bucket" data-team="Two robots" data-caption="Two robots carry a bucket through a warehouse and set it down on the target support.">Bucket</button>
-            <button role="tab" class="tab" aria-selected="false" tabindex="-1" data-video="desk" data-title="Desk" data-team="Two robots" data-caption="Two robots carry a desk and put it down on the floor mark.">Desk</button>
-            <button role="tab" class="tab" aria-selected="false" tabindex="-1" data-video="round_table" data-title="Round table" data-team="Three robots" data-caption="Three robots carry a round table across a living room and put it down on the floor mark.">Round table</button>
-            <button role="tab" class="tab" aria-selected="false" tabindex="-1" data-video="long_table" data-title="Long table" data-team="Three robots" data-caption="Three robots carry a long table and put it down on the floor mark.">Long table</button>
-            <button role="tab" class="tab" aria-selected="false" tabindex="-1" data-video="ball_pour" data-title="Pouring" data-team="Two robots" data-caption="Two robots carry a crate of balls to a bin and pour the balls into it.">Pouring</button>
-          </div>
-
-          <div class="player__stage">
-            <video id="taskVideo" controls muted loop playsinline preload="none" poster="media/box_poster.jpg">
+        <div class="vgrid">
+          <figure class="vcard" data-reveal>
+            <video muted loop playsinline controls preload="none" poster="media/box_poster.jpg" aria-label="Box: two robots, one test run">
               <source src="media/box.mp4" type="video/mp4">
             </video>
-          </div>
-
-          <div class="player__info">
-            <div>
-              <p class="player__team" id="taskTeam">Two robots</p>
-              <h3 class="player__title" id="taskTitle">Box</h3>
-              <p class="player__caption" id="taskCaption">Two robots carry a box across an industrial hall and place it on the target support.</p>
-            </div>
-            <ul class="legend" aria-label="How to read the panel on the right of each video">
-              <li><span class="key key--true"></span>Grey shape: where the payload really is.</li>
-              <li><span class="key key--est"></span>Colored outlines: each robot's own estimate of the payload.</li>
-              <li><span class="key key--plan"></span>Colored lines: each robot's own plan for the payload.</li>
-              <li><span class="key key--goal"></span>Green: the goal. The two charts track the estimation error and the distance between the robots' plans.</li>
-            </ul>
-          </div>
+            <figcaption class="vcard__cap"><span class="vcard__title">Box</span><span class="vcard__team">Two robots</span><span class="vcard__rate"><b>77%</b> 46 / 60</span></figcaption>
+          </figure>
+          <figure class="vcard" data-reveal>
+            <video muted loop playsinline controls preload="none" poster="media/bucket_poster.jpg" aria-label="Bucket: two robots, one test run">
+              <source src="media/bucket.mp4" type="video/mp4">
+            </video>
+            <figcaption class="vcard__cap"><span class="vcard__title">Bucket</span><span class="vcard__team">Two robots</span><span class="vcard__rate"><b>55%</b> 11 / 20</span></figcaption>
+          </figure>
+          <figure class="vcard" data-reveal>
+            <video muted loop playsinline controls preload="none" poster="media/desk_poster.jpg" aria-label="Desk: two robots, one test run">
+              <source src="media/desk.mp4" type="video/mp4">
+            </video>
+            <figcaption class="vcard__cap"><span class="vcard__title">Desk</span><span class="vcard__team">Two robots</span><span class="vcard__rate"><b>78%</b> 31 / 40</span></figcaption>
+          </figure>
+          <figure class="vcard" data-reveal>
+            <video muted loop playsinline controls preload="none" poster="media/round_table_poster.jpg" aria-label="Round table: three robots, one test run">
+              <source src="media/round_table.mp4" type="video/mp4">
+            </video>
+            <figcaption class="vcard__cap"><span class="vcard__title">Round table</span><span class="vcard__team">Three robots</span><span class="vcard__rate"><b>85%</b> 17 / 20</span></figcaption>
+          </figure>
+          <figure class="vcard" data-reveal>
+            <video muted loop playsinline controls preload="none" poster="media/long_table_poster.jpg" aria-label="Long table: three robots, one test run">
+              <source src="media/long_table.mp4" type="video/mp4">
+            </video>
+            <figcaption class="vcard__cap"><span class="vcard__title">Long table</span><span class="vcard__team">Three robots</span><span class="vcard__rate"><b>100%</b> 20 / 20</span></figcaption>
+          </figure>
+          <figure class="vcard" data-reveal>
+            <video muted loop playsinline controls preload="none" poster="media/ball_pour_poster.jpg" aria-label="Pouring: two robots, one test run">
+              <source src="media/ball_pour.mp4" type="video/mp4">
+            </video>
+            <figcaption class="vcard__cap"><span class="vcard__title">Pouring</span><span class="vcard__team">Two robots</span><span class="vcard__rate"><b>50%</b> 5 / 10</span></figcaption>
+          </figure>
         </div>
+        <p class="vnote" data-reveal>Right panel: true payload (grey), each robot's estimate (outline) and plan (line), goal (green).</p>
       </div>
     </section>
 
@@ -220,7 +228,7 @@
             <ul class="chartlegend" id="chartLegend" aria-hidden="true"></ul>
           </div>
           <div class="chart" id="ablationChart" role="img" aria-label="Grouped bar chart of success rates by task for TAMO and three ablations, with the centralized expert as a reference line. The numbers are in the table that follows."></div>
-          <p class="chartcard__note">Success rate (%) on the 180 test trials. The dashed line marks the centralized expert. The ablations without the belief estimator and without formation feedback use an earlier version of our planner.</p>
+          <p class="chartcard__note">180 test trials, robots holding the payload at the start. Dashed: centralized expert. The first two ablations use an earlier planner.</p>
           <details class="datatable">
             <summary>Show the numbers as a table</summary>
             <div class="tablewrap"><table id="ablationTable"></table></div>
@@ -237,36 +245,33 @@
 
           <div class="duo__text" data-reveal>
             <h3>Agreement without a channel</h3>
-            <p>At every planning call we compare where two robots' plans put the payload at the next call. Over all 180 test trials the plans differ by a median of <strong>1.6&nbsp;cm</strong>, and by less than <strong>4.5&nbsp;cm</strong> in 90% of the calls.</p>
+            <p>Two robots' plans differ by a median of <strong>1.6&nbsp;cm</strong>, and by less than <strong>4.5&nbsp;cm</strong> in 90% of the planning calls.</p>
             <h3>What each module contributes</h3>
             <ul class="ticks">
-              <li><strong>Belief estimator.</strong> Without it, each robot assumes the payload is rigidly attached to its hands. Success drops from 79% to 58%.</li>
-              <li><strong>Formation feedback.</strong> With the feedback set to zero, success drops to 56%.</li>
-              <li><strong>Payload-centric planner.</strong> A controller that maps the goal directly to actions reaches 34%.</li>
+              <li><strong>Belief estimator.</strong> 79% → 58% without it.</li>
+              <li><strong>Formation feedback.</strong> 79% → 56% without it.</li>
+              <li><strong>Payload-centric planner.</strong> 79% → 34% without it.</li>
             </ul>
           </div>
         </div>
 
         <div class="compare" data-reveal>
           <div class="compare__text">
-            <h3>Next to reported results on similar tasks</h3>
-            <p>CoHuB is a benchmark for multi-humanoid collaboration. Four of its tasks are similar to ours. The table lists the success rates that CoHuB reports for the best method of each family it evaluates.</p>
-            <p class="caveat"><strong>This comparison is not controlled.</strong> CoHuB uses Isaac Lab, different payloads, routes and success criteria, 50 teleoperated demonstrations per task, and episodes that start before grasping. We plan to train these baselines on our tasks and data.</p>
+            <h3>Against end-to-end policies</h3>
+            <p>ACT has the highest average success rate in the multi-humanoid benchmark CoHuB. We train it and Diffusion Policy on our demonstrations and test them on the same 180 trials.</p>
           </div>
           <div class="tablewrap">
             <table class="cmp">
               <thead>
-                <tr><th scope="col">CoHuB task</th><th scope="col">CoCarry</th><th scope="col">TableAlign</th><th scope="col">BigTable</th><th scope="col">CoPouring</th></tr>
+                <tr><th scope="col">Method</th><th scope="col">Boxes, buckets</th><th scope="col">Desks</th><th scope="col">Three robots</th><th scope="col">Pouring</th><th scope="col">All</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">ACT</th><td>61</td><td>39</td><td>80</td><td>9</td></tr>
-                <tr><th scope="row">GauDP</th><td>9</td><td>16</td><td>54</td><td>0</td></tr>
-                <tr><th scope="row">Fast-WAM</th><td>31</td><td>17</td><td>69</td><td>11</td></tr>
-                <tr class="cmp__sub"><th scope="row">Our task</th><td>Boxes, buckets</td><td>Desks</td><td>Three robots</td><td>Pouring</td></tr>
-                <tr class="cmp__ours"><th scope="row">TAMO</th><td>66</td><td>98</td><td>98</td><td>50</td></tr>
+                <tr><th scope="row">ACT</th><td>24</td><td>50</td><td>75</td><td>40</td><td>42</td></tr>
+                <tr><th scope="row">Diffusion Policy</th><td>7</td><td>13</td><td>18</td><td>10</td><td>11</td></tr>
+                <tr class="cmp__ours"><th scope="row">TAMO</th><td>66</td><td>98</td><td>98</td><td>50</td><td>79</td></tr>
               </tbody>
             </table>
-            <p class="tablenote">Success rates (%). Baseline numbers are those reported by CoHuB on its own tasks.</p>
+            <p class="tablenote">Success rate (%). ACT: 400k steps, Diffusion Policy: 200k steps, both without DAgger data.</p>
           </div>
         </div>
       </div>
@@ -278,9 +283,9 @@
         <p class="eyebrow" data-reveal>Limitations</p>
         <h2 class="h2" data-reveal>What is still ahead.</h2>
         <div class="limits">
-          <div class="limit" data-reveal><h3>Simulation only</h3><p>All results are in MuJoCo. Hardware experiments on Unitree G1 humanoids are planned.</p></div>
-          <div class="limit" data-reveal><h3>Holding start</h3><p>Every trial starts with the robots already holding the payload. Picking it up is not evaluated.</p></div>
-          <div class="limit" data-reveal><h3>Simple environments</h3><p>When several routes lead to the goal, the robots must agree on one. We expect such cases to need occasional, high-level communication rather than a continuous exchange of states.</p></div>
+          <div class="limit" data-reveal><h3>Simulation only</h3><p>Hardware experiments on Unitree G1 humanoids are planned.</p></div>
+          <div class="limit" data-reveal><h3>Seen scenes</h3><p>The test routes are new; the scenes appear in training.</p></div>
+          <div class="limit" data-reveal><h3>Simple environments</h3><p>With several routes to the goal, the robots must agree on one, which may need occasional communication.</p></div>
         </div>
       </div>
     </section>
